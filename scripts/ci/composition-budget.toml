@@ -228,7 +228,23 @@ observed_date = "2026-08-08"
 # mirrored `COMPOSITION_ABSOLUTE_SRC_LOC` constant in
 # crates/app/ironclaw_architecture_tests/tests/reborn_restructure_baselines.rs
 # all move to this figure together, per this file's own re-capture instruction.
-loc_ceiling = 41991
+#
+# Re-seeded 41991 -> 42143 on 2026-08-19 for the notification-inbox stack. All
+# 152 lines are service-graph assembly, and every behaviour they reach for lives
+# in an owning crate: the durable store is constructed and mounted for
+# `ironclaw_notifications`, the run-outcome and gate producers are
+# `ironclaw_assistant` observers that composition only subscribes to the process
+# journal, and the inbox handle is threaded to the delivery services that own the
+# publishing. Nothing was carved out to absorb it because the stack's own tests
+# are already separate files (`mount_permission_tests.rs`, `runtime/tests/`), and
+# the large inline test modules that remain sit in unrelated trees
+# (`automation/trigger_poller*`, `llm_admin/`) where splitting them inside a
+# notification PR would dwarf its own diff. MEASURED with
+# `bash scripts/ci/check-composition-budget.sh --print` on this branch: 42143,
+# set to current with no padding. The cumulative source is the whole stack, not
+# this branch alone — the inbox contracts/store read 42129 and the gate producers
+# 42134 — so the prior 150-line working window had already absorbed 143 of it.
+loc_ceiling = 42143
 # Working slack for in-flight PRs. Deliberately small: the inflow this gate
 # exists to catch was +619 lines, and a tolerance that would have absorbed it
 # is a gate that constrains nothing. A change adding more than this to
@@ -239,8 +255,8 @@ loc_tolerance = 150
 loc_nudge_slack = 200
 # Informational — observed when this file was last updated. Not consulted for
 # the pass/fail decision.
-loc_observed = 41991
-loc_observed_date = "2026-08-14"
+loc_observed = 42143
+loc_observed_date = "2026-08-19"
 
 # --- Dispatch (Arc<dyn>) ratchet ------------------------------------------
 # A companion metric for the "reduce traits & dispatch" goal (issue #6168 / the
